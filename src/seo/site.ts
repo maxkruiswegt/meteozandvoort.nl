@@ -4,8 +4,8 @@
 // no Vue, no DOM, relative imports only, so vite.config.ts can load it.
 //
 // Dutch keeps the root URLs; English lives under /en/ with translated slugs.
-// URLs end in a slash because each page is built as <path>/index.html and the
-// server 301s the slashless form to it.
+// URLs end in a slash because each page is built as <path>/index.html and
+// Cloudflare Pages redirects the slashless form to it.
 
 export const SITE_URL = 'https://meteozandvoort.nl';
 export const SITE_NAME = 'Meteo Zandvoort';

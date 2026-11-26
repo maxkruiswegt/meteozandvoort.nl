@@ -34,7 +34,7 @@ npm run preview      # serve the production build
 npm run export:og    # re-render public/img/og.jpg + og-en.jpg from scripts/og-image.html (needs Chrome)
 ```
 
-Requires Node `^20.19.0 || ^22.12.0 || >=24`. CI deploys `main` via GitHub Actions (Node 24, `npm ci`).
+Requires Node `^20.19.0 || ^22.12.0 || >=24`. Cloudflare Pages builds and deploys `main` (`npm run build`, output `dist/`), with the Node version from `.node-version`.
 
 ## Backend
 

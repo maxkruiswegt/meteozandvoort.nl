@@ -808,9 +808,11 @@ async function fetchWithTimeout(url, options, timeout = 10000) {
 | [src/views/NotFound.vue](src/views/NotFound.vue) | Not-found page (noindex) for unknown URLs |
 | [src/api.ts](src/api.ts) | Axios instance (10s timeout) |
 
-**Languages**: Dutch at the root (`/`, `/huidig/`, `/historisch/`), English under `/en/` (`/en/`, `/en/current/`, `/en/history/`); hreflang x-default points to English. URLs end in a slash because each page is built as `<path>/index.html` (the server 301s the slashless form). Add UI text to `src/i18n/nl.ts` first (it types `en.ts`); add head text to `src/seo/site.ts`. No automatic language redirects (Google advises against them); the header links to the same page in the other language.
+**Languages**: Dutch at the root (`/`, `/huidig/`, `/historisch/`), English under `/en/` (`/en/`, `/en/current/`, `/en/history/`); hreflang x-default points to English. URLs end in a slash because each page is built as `<path>/index.html` (Cloudflare Pages redirects the slashless form). Add UI text to `src/i18n/nl.ts` first (it types `en.ts`); add head text to `src/seo/site.ts`. No automatic language redirects (Google advises against them); the header links to the same page in the other language.
 
 **Deliberate constraints**: PrimeVue is pinned at 4.5.5 (last MIT release; v5+ requires a PrimeUI license key and injects a DOM banner without one). TypeScript is pinned at 6.x until vue-tsc supports TS 7. ApexCharts animations are disabled (caused renderer freezes with apexcharts 6).
+
+**Deployment**: Cloudflare Pages builds and deploys on push to `main` (`npm run build`, output `dist/`). The build's Node version comes from `.node-version`: Cloudflare's default Node ships an npm older than `devEngines` allows. `public/_headers` caches the hashed files under `/assets/` for a year. The site has no top-level `404.html`, so Pages answers unknown URLs with the app (200) and the router shows `NotFound.vue`.
 
 ### Environment Variables
 
